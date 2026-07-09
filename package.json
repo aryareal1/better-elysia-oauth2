@@ -37,10 +37,11 @@
 		"arctic": "*"
 	},
 	"scripts": {
-		"prepublishOnly": "tsdown",
+		"build": "tsdown",
+		"test": "bun test",
 		"lint": "biome check .",
 		"lint:fix": "bun lint --write --unsafe",
-		"dev": "bun run --watch tests/test.ts"
+		"prepublishOnly": "bun test && bun run build"
 	},
 	"files": [
 		"dist"
