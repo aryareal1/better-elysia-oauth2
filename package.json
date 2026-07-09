@@ -1,7 +1,7 @@
 {
-	"name": "elysia-oauth2",
-	"version": "2.1.0",
-	"author": "kravets",
+	"name": "better-elysia-oauth2",
+	"version": "1.0.0",
+	"author": "AryaReal",
 	"type": "module",
 	"keywords": [
 		"elysia",
@@ -10,14 +10,16 @@
 		"oauth",
 		"openid",
 		"google",
-		"vk",
+		"github",
 		"discord",
-		"passport",
-		"arctic"
+		"arctic",
+		"auth",
+		"jwt"
 	],
-	"description": "Elysia plugin for OAuth 2.0 Authorization Flow with more than 48 providers",
+	"description": "An Elysia plugin for OAuth 2.0 Authorization Flow with 60+ providers powered by Arctic",
 	"license": "MIT",
 	"module": "./dist/index.js",
+	"types": "dist/index.d.ts",
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
@@ -25,31 +27,29 @@
 		}
 	},
 	"devDependencies": {
-		"@biomejs/biome": "1.9.4",
-		"@elysiajs/static": "^1.3.0",
-		"@types/bun": "^1.2.13",
-		"@types/jsonwebtoken": "^9.0.9",
-		"@types/react-dom": "^19.1.5",
-		"arctic": "^3.6.1",
-		"cheerio": "^1.0.0",
-		"elysia": "^1.3.1",
-		"pkgroll": "^2.12.2",
-		"react-dom": "^19.1.0",
-		"typescript": "^5.8.3"
+		"@biomejs/biome": "^2.5.3",
+		"@types/bun": "^1.3.14",
+		"tsdown": "^0.22.4",
+		"typescript": "^7.0.2"
 	},
 	"peerDependencies": {
-		"elysia": "^1.2.0",
+		"elysia": "latest",
 		"arctic": "*"
 	},
 	"scripts": {
-		"prepublishOnly": "bun test && bunx pkgroll",
-		"lint": "bunx @biomejs/biome check ./src/",
-		"lint:fix": "bun lint --write",
+		"prepublishOnly": "tsdown",
+		"lint": "biome check .",
+		"lint:fix": "bun lint --write --unsafe",
 		"dev": "bun run --watch tests/test.ts"
 	},
-	"overrides": {
-		"bun-types": "^1.1.42"
+	"files": [
+		"dist"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/aryareal1/better-elysia-oauth2.git"
 	},
-	"files": ["dist"],
-	"types": "dist/index.d.ts"
+	"bugs": {
+		"url": "https://github.com/aryareal1/better-elysia-oauth2/issues"
+	}
 }
