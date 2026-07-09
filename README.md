@@ -88,7 +88,7 @@ app
     }
   )
   .get('/auth/callback', async ({ oauth2, cookie, redirect }) => {
-    const { tokens, payload } = await oauth2.authorize();
+    const { tokens, payload } = await oauth2.authorize<{ redirectBackTo: string }>();
     const accessToken = tokens.accessToken();
 
     // Send request to API with token...

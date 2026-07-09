@@ -288,8 +288,8 @@ app.get('/auth/github', ({ oauth2, query }) => {
 
 // Step 2 — Retrieve the payload on callback
 app.get('/auth/callback', async ({ oauth2, redirect }) => {
-  const { tokens, payload } = await oauth2.authorize();
-  // payload is typed as { returnTo: string } | undefined
+  const { tokens, payload } = await oauth2.authorize<{ returnTo: string }>();
+
   return redirect(payload?.returnTo ?? '/');
 });
 ```
