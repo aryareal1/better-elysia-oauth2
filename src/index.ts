@@ -41,7 +41,7 @@ export function oauth2<T extends ProviderOptions>(
 		sameSite: 'lax',
 		path: '/',
 		maxAge: 60 * 10,
-		...config,
+		...config.cookie,
 	} as const satisfies ElysiaCookie;
 
 	return new Elysia()
