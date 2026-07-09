@@ -18,12 +18,12 @@
 	],
 	"description": "An Elysia plugin for OAuth 2.0 Authorization Flow with 60+ providers powered by Arctic",
 	"license": "MIT",
-	"module": "./dist/index.js",
-	"types": "dist/index.d.ts",
+	"module": "./dist/index.mjs",
+	"types": "dist/index.d.mts",
 	"exports": {
 		".": {
-			"types": "./dist/index.d.ts",
-			"import": "./dist/index.js"
+			"types": "./dist/index.d.mts",
+			"import": "./dist/index.mjs"
 		}
 	},
 	"devDependencies": {

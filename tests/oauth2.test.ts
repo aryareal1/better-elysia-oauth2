@@ -28,10 +28,10 @@ describe('authorize - state mismatch', () => {
 	it('should throw STATE_MISMATCH when query.state does not match cookie state', async () => {
 		const app = new Elysia()
 			.use(oauth2({}))
-			.get('/callback', async ({ oauth2 }) => oauth2.authorize());
+			.get('/auth/callback', async ({ oauth2 }) => oauth2.authorize());
 
 		const res = await app.handle(
-			new Request('http://localhost/callback?state=bad&code=abc'),
+			new Request('http://localhost/auth/callback?state=bad&code=abc'),
 		);
 		expect(res.status).toBe(500);
 	});
@@ -41,11 +41,11 @@ describe('authorize - missing provider', () => {
 	it('should throw when cookie state has unknown provider', async () => {
 		const app = new Elysia()
 			.use(oauth2({}))
-			.get('/callback', async ({ oauth2 }) => oauth2.authorize());
+			.get('/auth/callback', async ({ oauth2 }) => oauth2.authorize());
 
 		const state = generateState('Google');
 		const res = await app.handle(
-			new Request(`http://localhost/callback?state=${state}&code=abc`, {
+			new Request(`http://localhost/auth/callback?state=${state}&code=abc`, {
 				headers: { cookie: `state=${state}` },
 			}),
 		);
@@ -58,12 +58,12 @@ describe('createURL', () => {
 		const app = new Elysia()
 			.use(
 				oauth2({
-					GitHub: ['client_id', 'client_secret', 'http://localhost/callback'],
+					GitHub: ['client_id', 'client_secret', 'http://localhost/auth/callback'],
 				}),
 			)
-			.get('/login', ({ oauth2 }) => oauth2.createURL('GitHub', []));
+			.get('/auth', ({ oauth2 }) => oauth2.createURL('GitHub', []));
 
-		const res = await app.handle(new Request('http://localhost/login'));
+		const res = await app.handle(new Request('http://localhost/auth'));
 		const setCookie = res.headers.get('set-cookie');
 		expect(setCookie).toBeDefined();
 		expect(setCookie).toContain('state=');
@@ -73,14 +73,14 @@ describe('createURL', () => {
 		const app = new Elysia()
 			.use(
 				oauth2({
-					GitHub: ['client_id', 'client_secret', 'http://localhost/callback'],
+					GitHub: ['client_id', 'client_secret', 'http://localhost/auth/callback'],
 				}),
 			)
-			.get('/login', ({ oauth2 }) =>
+			.get('/auth', ({ oauth2 }) =>
 				oauth2.createURL('GitHub', ['read:user'], undefined).toString(),
 			);
 
-		const res = await app.handle(new Request('http://localhost/login'));
+		const res = await app.handle(new Request('http://localhost/auth'));
 		const url = new URL(await res.text());
 		expect(url.origin).toBe('https://github.com');
 	});
@@ -91,14 +91,14 @@ describe('redirect', () => {
 		const app = new Elysia()
 			.use(
 				oauth2({
-					GitHub: ['client_id', 'client_secret', 'http://localhost/callback'],
+					GitHub: ['client_id', 'client_secret', 'http://localhost/auth/callback'],
 				}),
 			)
-			.get('/login', ({ oauth2 }) =>
+			.get('/auth', ({ oauth2 }) =>
 				oauth2.redirect('GitHub', ['read:user'], undefined),
 			);
 
-		const res = await app.handle(new Request('http://localhost/login'));
+		const res = await app.handle(new Request('http://localhost/auth'));
 		expect(res.status).toBe(302);
 		const location = res.headers.get('location');
 		expect(location).toBeDefined();
