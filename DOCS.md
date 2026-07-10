@@ -66,16 +66,20 @@ const app = new Elysia()
   .use(
     oauth2({
       GitHub: [
-        'client_id',
-        'client_secret',
+        process.env.GITHUB_CLIENT_ID!,
+        process.env.GITHUB_CLIENT_SECRET!,
         'http://localhost:3000/auth/callback',
       ],
       Google: [
-        'client_id',
-        'client_secret',
+        process.env.GOOGLE_CLIENT_ID!,
+        process.env.GOOGLE_CLIENT_SECRET!,
         'http://localhost:3000/auth/callback',
       ],
-      Discord: ['client_id', 'client_secret', 'http://localhost:3000/auth/callback'],
+      Discord: [
+        process.env.DISCORD_CLIENT_ID!,
+        process.env.DISCORD_CLIENT_SECRET!,
+        'http://localhost:3000/auth/callback'
+        ],
     }),
   )
   .listen(3000);
@@ -95,8 +99,8 @@ const app = new Elysia()
   .use(
     oauth2({
       GitHub: [
-        'client_id',
-        'client_secret',
+        process.env.GITHUB_CLIENT_ID!,
+        process.env.GITHUB_CLIENT_SECRET!,
         (request: Request) =>
           `${new URL(request.url).origin}/auth/callback`,
       ],
@@ -258,8 +262,8 @@ You can provide a **function** instead of a string as the redirect URI in your p
 ```typescript
 oauth2({
   GitHub: [
-    'client_id',
-    'client_secret',
+    process.env.GITHUB_CLIENT_ID!,
+    process.env.GITHUB_CLIENT_SECRET!,
     (request: Request) => `${new URL(request.url).origin}/auth/callback`,
   ],
 })

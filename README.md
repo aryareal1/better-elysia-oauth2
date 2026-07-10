@@ -43,7 +43,11 @@ import { oauth2 } from 'better-elysia-oauth2';
 const app = new Elysia()
   .use(
     oauth2({
-      GitHub: ['client_id', 'client_secret', 'http://localhost:3000/callback'],
+      GitHub: [
+        process.env.GITHUB_CLIENT_ID!,
+        process.env.GITHUB_CLIENT_SECRET!,
+        'http://localhost:3000/callback'
+      ],
     }),
   )
   .get('/auth', ({ oauth2 }) => oauth2.redirect('GitHub', ['user:email', 'repo']))
